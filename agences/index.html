@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Intégration en marque blanche pour agences web | JF Lopresti</title>
+<meta name="description" content="Intégration de vos maquettes Figma, XD ou PDF en WordPress (Elementor compris) ou en statique, en marque blanche. Devis sous 48 h, tarifs clairs.">
+<meta name="author" content="Jean-François Lopresti">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#E8541A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F7F6F4;--bg3:#F0EEE9;
+  --accent:#E8541A;--accent-d:#C2410C;--navy:#1B3A5C;--accent-l:#FEF0EB;
+  --text:#1A1A1A;--muted:#5F5F5F;--border:#E5E3DF;
+  --pad:clamp(1.25rem,4.5vw,4rem);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
+html{scroll-padding-top:84px;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--navy);color:#fff;padding:.7rem 1rem;text-decoration:none;font-size:.85rem;font-weight:600;border-radius:3px;}
+.skip:focus{top:1rem;}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad);}
+
+/* NAV (repris du site) */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--pad);background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{text-decoration:none;display:inline-flex;align-items:center;}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{font-size:.85rem;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--navy);}
+.nav-links .nav-cta{color:#fff;background:var(--accent-d);padding:.6rem 1.1rem;border-radius:3px;font-weight:600;transition:background .2s;}
+.nav-links .nav-cta:hover{background:var(--navy);color:#fff;}
+@media(max-width:860px){.nav-links li:not(.keep){display:none;}nav{padding:.8rem var(--pad);}}
+
+/* TYPO (reprise du site) */
+.lbl{font-size:.72rem;font-weight:600;color:var(--accent-d);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;}
+.lbl::before{content:'';display:inline-block;width:28px;height:2px;background:var(--accent);border-radius:2px;}
+h1,h2,h3{font-family:'Syne',sans-serif;color:var(--navy);letter-spacing:-.02em;}
+h1{font-size:clamp(2rem,3.2vw,2.95rem);font-weight:800;line-height:1.04;margin-bottom:1.5rem;}
+h1 em,h2 em{font-style:normal;color:var(--accent-d);}
+h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:1rem;}
+h3{font-size:1.1rem;font-weight:700;line-height:1.3;}
+.s-intro{font-size:1rem;color:var(--muted);line-height:1.8;max-width:620px;padding-left:1rem;border-left:3px solid var(--accent);}
+section{padding:clamp(4.5rem,9vw,7rem) 0;}
+
+/* BUTTONS (repris du site) */
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn-primary{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.85rem 1.8rem;background:var(--accent-d);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;border-radius:3px;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s;}
+.btn-primary:hover{background:var(--navy);transform:translateY(-1px);box-shadow:0 6px 28px rgba(27,58,92,.2);}
+.btn-outline{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.85rem 1.8rem;background:#fff;color:var(--text);font-size:.9rem;font-weight:600;text-decoration:none;border:1.5px solid var(--border);border-radius:3px;white-space:nowrap;transition:all .2s;}
+.btn-outline:hover{border-color:var(--navy);color:#fff;background:var(--navy);}
+.btn-primary:active,.btn-outline:active{transform:translateY(1px);}
+
+/* HERO */
+.hero{padding:calc(76px + clamp(3rem,7vw,5.5rem)) 0 clamp(4rem,8vw,6rem);background:linear-gradient(to bottom,rgba(232,84,26,.10) 0%,#fff 70%);}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;}
+.hero-sub{font-size:1.08rem;color:var(--muted);line-height:1.8;max-width:34rem;margin-bottom:2.2rem;}
+.hero-sub strong{color:var(--text);font-weight:600;}
+
+/* FRAME (cadre navigateur, repris du portfolio) */
+.frame{display:block;background:#fff;border-radius:8px;overflow:hidden;text-decoration:none;border:1px solid var(--border);box-shadow:0 24px 60px rgba(27,58,92,.16);transition:transform .45s var(--ease),box-shadow .45s;}
+a.frame:hover{transform:translateY(-4px);box-shadow:0 32px 72px rgba(27,58,92,.22);}
+.frame-bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--bg3);}
+.frame-bar i{width:9px;height:9px;border-radius:50%;background:#CFC9BE;display:block;flex-shrink:0;}
+.frame-url{margin-left:8px;flex:1;min-width:0;height:19px;line-height:19px;padding:0 10px;background:#fff;border-radius:4px;font-size:11px;color:#5F5F5F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.frame-shot{aspect-ratio:16/10;overflow:hidden;background:var(--bg3);}
+.frame-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s var(--ease);}
+a.frame:hover .frame-shot img{transform:scale(1.025);}
+
+/* DEMOS */
+.demos-head{display:flex;flex-direction:column;gap:1rem;margin-bottom:3rem;}
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2.5rem;}
+.demo-card{display:flex;flex-direction:column;gap:1.1rem;}
+.demo-meta{display:flex;flex-direction:column;gap:.25rem;}
+.demo-type{font-size:.78rem;font-weight:600;color:var(--accent-d);letter-spacing:.08em;text-transform:uppercase;}
+.demo-meta p{font-size:.92rem;color:var(--muted);line-height:1.7;}
+.demo-card--client{background:var(--navy);border-radius:6px;padding:1.4rem;}
+.demo-card--client .demo-type{color:#FFB48F;}
+.demo-card--client h3{color:#fff;}
+.demo-card--client p{color:rgba(255,255,255,.78);}
+.demo-card--client .frame{border-color:rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.3);}
+.ext{display:inline-flex;align-items:center;gap:.35rem;}
+.ext svg{width:.8em;height:.8em;}
+.honest{font-size:.85rem;color:var(--muted);margin-top:2.2rem;}
+
+/* SCOPE */
+.scope{background:var(--bg2);}
+.scope .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start;}
+.scope-list{list-style:none;display:flex;flex-direction:column;}
+.scope-list li{padding:1.6rem 0;border-top:1.5px solid var(--border);display:grid;grid-template-columns:2.4rem 1fr;gap:1rem;}
+.scope-list li:last-child{border-bottom:1.5px solid var(--border);}
+.scope-ico{width:2.4rem;height:2.4rem;border-radius:4px;background:var(--accent-l);color:var(--accent-d);display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;}
+.scope-list p{font-size:.92rem;color:var(--muted);margin-top:.3rem;line-height:1.7;}
+.scope-extra{margin-top:1.8rem;padding:1.3rem 1.5rem;background:#fff;border:1.5px solid var(--border);border-radius:4px;}
+.scope-extra h3{font-size:.95rem;margin-bottom:.4rem;}
+.scope-extra p{font-size:.9rem;color:var(--muted);}
+
+/* STEPS */
+.steps-list{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2rem;margin-top:3rem;counter-reset:st;}
+.steps-list li{position:relative;padding:1.5rem 1.3rem 1.6rem;background:#fff;border:1.5px solid var(--border);border-top:3px solid var(--accent);border-radius:4px;counter-increment:st;}
+.steps-list li::before{content:counter(st);display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;line-height:1;color:var(--navy);margin-bottom:1rem;}
+.steps-list p{font-size:.88rem;color:var(--muted);margin-top:.4rem;line-height:1.65;}
+
+/* PRICING */
+.pricing{background:linear-gradient(to bottom,rgba(232,84,26,.08) 0%,rgba(27,58,92,.10) 100%);}
+.price-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:1.5rem;margin-top:3rem;align-items:start;}
+.price-table{background:#fff;border:1.5px solid var(--border);border-radius:4px;}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:1.4rem 1.6rem;}
+.price-row + .price-row{border-top:1px solid var(--border);}
+.price-row h3{font-size:1rem;}
+.price-row p{font-size:.85rem;color:var(--muted);margin-top:.2rem;}
+.price{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--accent-d);white-space:nowrap;}
+.price.quote{font-size:1.05rem;color:var(--navy);}
+.price-side{background:var(--navy);color:#fff;border-radius:4px;padding:1.6rem;}
+.price-side h3{color:#fff;font-size:1rem;margin-bottom:.9rem;}
+.price-side dl{display:flex;flex-direction:column;gap:.9rem;}
+.price-side dt{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#FFB48F;font-weight:600;}
+.price-side dd{font-size:.92rem;color:rgba(255,255,255,.9);margin-top:.15rem;}
+.tva{font-size:.8rem;color:rgba(255,255,255,.7);margin-top:1.3rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.15);}
+
+/* CONFIDENTIALITY */
+.conf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:2.5rem;border:1.5px solid var(--border);border-radius:4px;overflow:hidden;}
+.conf-item{padding:1.8rem;display:flex;gap:1rem;align-items:flex-start;background:#fff;}
+.conf-item:nth-child(odd){border-right:1.5px solid var(--border);}
+.conf-item:nth-child(-n+2){border-bottom:1.5px solid var(--border);}
+.conf-item svg{flex-shrink:0;width:22px;height:22px;color:var(--accent-d);margin-top:.15rem;}
+.conf-item p{font-size:.95rem;line-height:1.65;}
+
+/* OFFER + CONTACT */
+.offer{padding-top:0;}
+.offer-box{background:var(--navy);border-radius:6px;padding:clamp(2.2rem,5vw,4rem);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,4rem);align-items:center;color:#fff;}
+.offer-box > *{min-width:0;}
+.offer-box h2{color:#fff;}
+.offer-box h2 em{color:#FF9B6B;}
+.offer-box > div > p{color:rgba(255,255,255,.85);font-size:1.02rem;line-height:1.8;max-width:34rem;}
+.offer-box .btns{margin-top:1.8rem;}
+.offer-box .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);}
+.offer-box .btn-outline:hover{background:#fff;color:var(--navy);border-color:#fff;}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:1.1rem;padding-left:clamp(0rem,3vw,2rem);border-left:1px solid rgba(255,255,255,.18);}
+.contact-list span{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#FFB48F;font-weight:600;margin-bottom:.15rem;}
+.contact-list a,.contact-list p{color:#fff;font-size:.98rem;text-decoration:none;}
+.contact-list a:hover{text-decoration:underline;text-underline-offset:3px;}
+
+/* FOOTER (repris des pages du site) */
+footer{padding:2rem var(--pad);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.ft-copy{font-size:.78rem;color:var(--muted);}
+.ft-copy a{color:var(--muted);}
+.ft-logo{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;color:var(--navy);text-decoration:none;}
+
+/* REVEAL */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .js .rv.in{opacity:1;transform:none;}
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .steps-list{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .steps-list li:last-child{grid-column:1 / -1;}
+}
+@media(max-width:900px){
+  .demo-grid{gap:2.5rem 1.5rem;}
+  .hero .wrap,.scope .wrap,.price-wrap,.offer-box{grid-template-columns:1fr;}
+  .contact-list{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18);padding-top:1.6rem;}
+}
+@media(max-width:640px){
+  .demo-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .steps-list{grid-template-columns:1fr;}
+  .conf-grid{grid-template-columns:1fr;}
+  .conf-item:nth-child(odd){border-right:0;}
+  .conf-item:not(:last-child){border-bottom:1.5px solid var(--border);}
+  .price-row{flex-direction:column;gap:.4rem;}
+  .btns > a{width:100%;justify-content:center;}
+  footer{flex-direction:column;text-align:center;}
+  .offer-box{padding:2rem 1.4rem;}
+  .offer-box h2{font-size:1.5rem;}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<nav aria-label="Navigation principale">
+  <a href="/" class="nav-logo" aria-label="Jean-François Lopresti, accueil"><svg width="44" height="44" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:block;flex-shrink:0;">
+  <defs><linearGradient id="jflg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8541A"/><stop offset="100%" stop-color="#1B3A5C"/></linearGradient></defs>
+  <rect width="80" height="80" rx="6" fill="url(#jflg)"/>
+  <text x="40" y="53" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#fff" text-anchor="middle" letter-spacing="-1">JFL</text>
+</svg></a>
+  <ul class="nav-links">
+    <li><a href="#demos">Démos</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li class="keep"><a class="nav-cta" href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="contenu">
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="lbl">Intégration en marque blanche</p>
+      <h1>Vous avez vendu le site. <em>Je vous aide à le livrer.</em></h1>
+      <p class="hero-sub">J'intègre vos maquettes Figma, XD ou PDF en WordPress (Elementor compris) ou en statique, en marque blanche. <strong>Votre client ne connaît que vous.</strong></p>
+      <div class="btns">
+        <a class="btn-primary" href="mailto:contact@jflopresti.fr?subject=Maquette%20%C3%A0%20int%C3%A9grer">M'envoyer une maquette</a>
+        <a class="btn-outline" href="tel:+33646634073">06 46 63 40 73</a>
+      </div>
+    </div>
+    <a class="frame" href="/demos/studio-lumen/">
+      <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">jflopresti.fr/demos/studio-lumen/</span></span>
+      <span class="frame-shot"><img src="/agences/assets/studio-lumen.webp" srcset="/agences/assets/studio-lumen-640.webp 640w, /agences/assets/studio-lumen.webp 960w" sizes="(min-width: 900px) 520px, 100vw" width="960" height="600" alt="Démo Studio Lumen&nbsp;: page d'accueil" fetchpriority="high"></span>
+    </a>
+  </div>
+</header>
+
+<section id="demos" aria-labelledby="demos-title">
+  <div class="wrap">
+    <div class="demos-head">
+      <h2 id="demos-title">Trois démos et <em>un site client</em></h2>
+      <p class="s-intro">Trois univers différents pour juger de la finition&nbsp;: responsive, accessibilité, performance et animations sobres.</p>
+    </div>
+    <div class="demo-grid">
+      <article class="demo-card rv">
+        <a class="frame" href="/demos/atelier-durance/">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">jflopresti.fr/demos/atelier-durance/</span></span>
+          <span class="frame-shot"><img src="/agences/assets/atelier-durance.webp" srcset="/agences/assets/atelier-durance-640.webp 640w, /agences/assets/atelier-durance.webp 960w" sizes="(min-width: 900px) 520px, 100vw" width="960" height="600" loading="lazy" decoding="async" alt="Démo Atelier Durance&nbsp;: page d'accueil"></span>
+        </a>
+        <div class="demo-meta">
+          <span class="demo-type">Démo · Artisan menuisier</span>
+          <h3><a href="/demos/atelier-durance/" style="text-decoration:none;">Atelier Durance</a></h3>
+          <p>Site vitrine d'artisan&nbsp;: savoir-faire, réalisations et prise de contact.</p>
+        </div>
+      </article>
+      <article class="demo-card rv">
+        <a class="frame" href="/demos/la-table-du-moulin/">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">jflopresti.fr/demos/la-table-du-moulin/</span></span>
+          <span class="frame-shot"><img src="/agences/assets/la-table-du-moulin.webp" srcset="/agences/assets/la-table-du-moulin-640.webp 640w, /agences/assets/la-table-du-moulin.webp 960w" sizes="(min-width: 900px) 520px, 100vw" width="960" height="600" loading="lazy" decoding="async" alt="Démo La Table du Moulin&nbsp;: page d'accueil"></span>
+        </a>
+        <div class="demo-meta">
+          <span class="demo-type">Démo · Restaurant</span>
+          <h3><a href="/demos/la-table-du-moulin/" style="text-decoration:none;">La Table du Moulin</a></h3>
+          <p>Site de restaurant&nbsp;: carte, ambiance et informations pratiques.</p>
+        </div>
+      </article>
+      <article class="demo-card rv">
+        <a class="frame" href="/demos/studio-lumen/">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">jflopresti.fr/demos/studio-lumen/</span></span>
+          <span class="frame-shot"><img src="/agences/assets/studio-lumen.webp" srcset="/agences/assets/studio-lumen-640.webp 640w, /agences/assets/studio-lumen.webp 960w" sizes="(min-width: 900px) 520px, 100vw" width="960" height="600" loading="lazy" decoding="async" alt="Démo Studio Lumen&nbsp;: page d'accueil"></span>
+        </a>
+        <div class="demo-meta">
+          <span class="demo-type">Démo · Architecture d'intérieur</span>
+          <h3><a href="/demos/studio-lumen/" style="text-decoration:none;">Studio Lumen</a></h3>
+          <p>One-page éditoriale&nbsp;: grille asymétrique, menu mobile accessible, mode sombre automatique.</p>
+        </div>
+      </article>
+      <article class="demo-card demo-card--client rv">
+        <a class="frame" href="https://univers-savate.fr" target="_blank" rel="noopener">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">univers-savate.fr</span></span>
+          <span class="frame-shot"><img src="/agences/assets/univers-savate.webp" srcset="/agences/assets/univers-savate-640.webp 640w, /agences/assets/univers-savate.webp 960w" sizes="(min-width: 900px) 520px, 100vw" width="960" height="600" loading="lazy" decoding="async" alt="Site univers-savate.fr&nbsp;: page d'accueil (nouvel onglet)"></span>
+        </a>
+        <div class="demo-meta">
+          <span class="demo-type">Réalisation client</span>
+          <h3><a class="ext" href="https://univers-savate.fr" target="_blank" rel="noopener" style="text-decoration:none;">Univers Savate<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">(nouvel onglet)</span></a></h3>
+          <p>Site vitrine d'un club de boxe française à Oraison (04), en ligne.</p>
+        </div>
+      </article>
+    </div>
+    <p class="honest">Démos conçues et intégrées par mes soins pour des marques fictives.</p>
+  </div>
+</section>
+
+<section class="scope" aria-labelledby="scope-title">
+  <div class="wrap">
+    <div>
+      <h2 id="scope-title">Ce que je prends <em>en charge</em></h2>
+      <p class="s-intro">Vous gardez la relation client et la direction artistique. Je m'occupe de la production.</p>
+    </div>
+    <div>
+      <ul class="scope-list">
+        <li class="rv">
+          <span class="scope-ico" aria-hidden="true">1</span>
+          <div>
+            <h3>Intégration fidèle et responsive</h3>
+            <p>Votre maquette respectée sur ordinateur, déclinée proprement sur tablette et mobile. WordPress (Elementor compris) ou site statique.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <span class="scope-ico" aria-hidden="true">2</span>
+          <div>
+            <h3>Mise en ligne</h3>
+            <p>Sur votre hébergement ou celui de votre client.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="scope-extra rv">
+        <h3>En renfort, sur devis</h3>
+        <p>Base SEO local et maintenance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" aria-labelledby="methode-title">
+  <div class="wrap">
+    <h2 id="methode-title">Comment ça <em>se passe</em></h2>
+    <ol class="steps-list">
+      <li class="rv"><h3>Maquette et contexte</h3><p>Vous m'envoyez la maquette et ce qu'il faut savoir du projet.</p></li>
+      <li class="rv"><h3>Devis sous 48&nbsp;h</h3><p>Un prix ferme et un délai, avant tout démarrage.</p></li>
+      <li class="rv"><h3>Intégration</h3><p>Avec un point d'avancement. Les questions passent par vous uniquement.</p></li>
+      <li class="rv"><h3>Recette</h3><p>Sur une version de test. Deux séries de corrections incluses.</p></li>
+      <li class="rv"><h3>Livraison</h3><p>Sur l'hébergement prévu. Les accès ne sont remis qu'à vous.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="tarifs" class="pricing" aria-labelledby="tarifs-title">
+  <div class="wrap">
+    <h2 id="tarifs-title">Des tarifs <em>clairs</em></h2>
+    <div class="price-wrap">
+      <div class="price-table rv">
+        <div class="price-row">
+          <div><h3>Intégration à la page</h3><p>Une page de votre maquette, intégrée et responsive.</p></div>
+          <div class="price">~150&nbsp;€</div>
+        </div>
+        <div class="price-row">
+          <div><h3>Site vitrine, jusqu'à 5 pages</h3></div>
+          <div class="price">600&nbsp;€</div>
+        </div>
+        <div class="price-row">
+          <div><h3>Site vitrine, jusqu'à 8 pages</h3></div>
+          <div class="price">800&nbsp;€</div>
+        </div>
+        <div class="price-row">
+          <div><h3>SEO local et maintenance</h3></div>
+          <div class="price quote">Sur devis</div>
+        </div>
+      </div>
+      <aside class="price-side rv" aria-label="Délais et paiement">
+        <h3>Délais et paiement</h3>
+        <dl>
+          <div><dt>Une page</dt><dd>3 à 5 jours ouvrés (indicatif)</dd></div>
+          <div><dt>Site vitrine</dt><dd>2 semaines (indicatif)</dd></div>
+          <div><dt>Paiement</dt><dd>À la livraison, sous 30 jours</dd></div>
+        </dl>
+        <p class="tva">TVA non applicable, art. 293 B du CGI.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="conf-title">
+  <div class="wrap">
+    <h2 id="conf-title">Votre client <em>reste le vôtre</em></h2>
+    <div class="conf-grid">
+      <div class="conf-item rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Je ne contacte jamais votre client sans votre accord.</p></div>
+      <div class="conf-item rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Ni signature ni lien en pied de page.</p></div>
+      <div class="conf-item rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Rien dans mon portfolio sans votre autorisation.</p></div>
+      <div class="conf-item rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Accord de confidentialité (NDA) possible.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="contact" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="offer-box">
+      <div>
+        <h2 id="offer-title">Commençons <em>par une page</em></h2>
+        <p>Une page de votre choix, payée au tarif habituel, sans engagement pour la suite. Vous jugez sur pièce.</p>
+        <div class="btns">
+          <a class="btn-primary" href="mailto:contact@jflopresti.fr?subject=Maquette%20%C3%A0%20int%C3%A9grer">M'envoyer une maquette</a>
+          <a class="btn-outline" href="tel:+33646634073">06 46 63 40 73</a>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li><span>E-mail</span><a href="mailto:contact@jflopresti.fr">contact@jflopresti.fr</a></li>
+        <li><span>Téléphone</span><a href="tel:+33646634073">06 46 63 40 73</a></li>
+        <li><span>Basé à</span><p>Manosque (04). Déplacements possibles dans le 04 et les départements voisins.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="ft-copy">© 2026 Jean-François Lopresti · <a href="/">jflopresti.fr</a></p>
+  <a class="ft-logo" href="/">JFL</a>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:.1});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

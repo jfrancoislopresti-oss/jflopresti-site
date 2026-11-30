@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Table du Moulin · Bistronomie en Haute-Provence (démo)</title>
+<meta name="description" content="La Table du Moulin, restaurant bistronomique fictif en Haute-Provence&nbsp;: carte de saison, menus, horaires et réservation par téléphone. Site de démonstration conçu par Jean-François Lopresti.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11191e">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/eb-garamond-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<p class="demo-strip">Site de démonstration · marque fictive · conçu et intégré par Jean-François Lopresti · <a href="/agences/">jflopresti.fr/agences/</a></p>
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 256 256"><path fill="currentColor" d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.050h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256"><path fill="currentColor" d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 256 256"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+</svg>
+
+<header class="site-header" id="haut">
+  <div class="wrap header-inner">
+    <a class="brand" href="#haut" aria-label="La Table du Moulin, retour en haut de page">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="4"/><path d="M20 3v34M3 20h34M8 8l24 24M32 8L8 32"/></g></svg>
+      <span>La Table du Moulin</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principale">
+      <span class="menu-toggle-lines" aria-hidden="true"></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <nav class="nav" id="nav-principale" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#menus">Menus</a></li>
+        <li><a href="#lieu">Le lieu</a></li>
+        <li><a class="btn btn-sm" href="#reserver">Réserver une table</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-titre">Une cuisine de saison sous les poutres du <em>vieux moulin</em>.</h1>
+        <p class="lead">Bistronomie de Haute-Provence. Une carte courte qui suit le marché, du mercredi au dimanche.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#reserver">Réserver une table</a>
+          <a class="link-quiet" href="#carte">Voir la carte <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Emplacement photo client : salle ou plat signature, recadrage carré 1200 x 1200 px -->
+        <svg class="wheel" viewBox="0 0 400 400">
+          <g fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke">
+            <circle cx="200" cy="200" r="178"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="34"/><circle cx="200" cy="200" r="12"/>
+            <path d="M234.0 200.0L360.0 200.0 M229.4 217.0L338.6 280.0 M217.0 229.4L280.0 338.6 M200.0 234.0L200.0 360.0 M183.0 229.4L120.0 338.6 M170.6 217.0L61.4 280.0 M166.0 200.0L40.0 200.0 M170.6 183.0L61.4 120.0 M183.0 170.6L120.0 61.4 M200.0 166.0L200.0 40.0 M217.0 170.6L280.0 61.4 M229.4 183.0L338.6 120.0"/>
+            <path d="M377.1 218.3 L397.0 220.9 L395.7 230.8 L375.8 228.2Z M366.4 263.5 L384.8 271.2 L381.0 280.4 L362.5 272.7Z M344.3 304.4 L360.1 316.6 L354.0 324.5 L338.2 312.3Z M312.3 338.2 L324.5 354.0 L316.6 360.1 L304.4 344.3Z M272.7 362.5 L280.4 381.0 L271.2 384.8 L263.5 366.4Z M228.2 375.8 L230.8 395.7 L220.9 397.0 L218.3 377.1Z M181.7 377.1 L179.1 397.0 L169.2 395.7 L171.8 375.8Z M136.5 366.4 L128.8 384.8 L119.6 381.0 L127.3 362.5Z M95.6 344.3 L83.4 360.1 L75.5 354.0 L87.7 338.2Z M61.8 312.3 L46.0 324.5 L39.9 316.6 L55.7 304.4Z M37.5 272.7 L19.0 280.4 L15.2 271.2 L33.6 263.5Z M24.2 228.2 L4.3 230.8 L3.0 220.9 L22.9 218.3Z M22.9 181.7 L3.0 179.1 L4.3 169.2 L24.2 171.8Z M33.6 136.5 L15.2 128.8 L19.0 119.6 L37.5 127.3Z M55.7 95.6 L39.9 83.4 L46.0 75.5 L61.8 87.7Z M87.7 61.8 L75.5 46.0 L83.4 39.9 L95.6 55.7Z M127.3 37.5 L119.6 19.0 L128.8 15.2 L136.5 33.6Z M171.8 24.2 L169.2 4.3 L179.1 3.0 L181.7 22.9Z M218.3 22.9 L220.9 3.0 L230.8 4.3 L228.2 24.2Z M263.5 33.6 L271.2 15.2 L280.4 19.0 L272.7 37.5Z M304.4 55.7 L316.6 39.9 L324.5 46.0 L312.3 61.8Z M338.2 87.7 L354.0 75.5 L360.1 83.4 L344.3 95.6Z M362.5 127.3 L381.0 119.6 L384.8 128.8 L366.4 136.5Z M375.8 171.8 L395.7 169.2 L397.0 179.1 L377.1 181.7Z"/>
+            <circle cx="200" cy="200" r="96" stroke-dasharray="2 6"/>
+          </g>
+        </svg>
+        <svg class="water" viewBox="0 0 600 60" preserveAspectRatio="none">
+          <g fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke">
+            <path d="M0 12 C50 4 100 20 150 12 S250 4 300 12 S400 20 450 12 S550 4 600 12"/>
+            <path d="M0 32 C50 24 100 40 150 32 S250 24 300 32 S400 40 450 32 S550 24 600 32" opacity=".6"/>
+            <path d="M0 52 C50 44 100 60 150 52 S250 44 300 52 S400 60 450 52 S550 44 600 52" opacity=".3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="carte" id="carte" aria-labelledby="carte-titre">
+    <div class="wrap">
+      <header class="carte-head">
+        <p class="eyebrow" data-reveal>Fin d’automne</p>
+        <h2 id="carte-titre" class="h2" data-reveal>La carte du moment</h2>
+        <p class="carte-note" data-reveal>Elle change chaque semaine selon les arrivages. Carte et prix donnés à titre d’exemple.</p>
+      </header>
+
+      <div class="course" data-reveal>
+        <h3 class="course-title">Entrées</h3>
+        <ul class="dishes" role="list">
+          <li><p class="dish"><span>Velouté de courge muscade, noisettes torréfiées</span><span class="price">11&nbsp;€</span></p><p class="dish-desc">Huile de noisette, croûtons au thym.</p></li>
+          <li><p class="dish"><span>Œuf parfait, crème de cèpes</span><span class="price">13&nbsp;€</span></p><p class="dish-desc">Pain grillé au levain, jeunes pousses.</p></li>
+          <li><p class="dish"><span>Truite fumée maison, pomme verte et raifort</span><span class="price">14&nbsp;€</span></p><p class="dish-desc">Betterave crue, aneth.</p></li>
+        </ul>
+      </div>
+
+      <div class="course" data-reveal>
+        <h3 class="course-title">Plats</h3>
+        <ul class="dishes" role="list">
+          <li><p class="dish"><span>Petit épeautre de Haute-Provence en risotto</span><span class="price">22&nbsp;€</span></p><p class="dish-desc">Champignons des bois, vieux comté.</p></li>
+          <li><p class="dish"><span>Joue de bœuf braisée au vin rouge</span><span class="price">26&nbsp;€</span></p><p class="dish-desc">Purée de céleri, carottes glacées.</p></li>
+          <li><p class="dish"><span>Filet de maigre rôti, fenouil confit</span><span class="price">27&nbsp;€</span></p><p class="dish-desc">Beurre blanc à l’orange, pommes grenaille.</p></li>
+        </ul>
+      </div>
+
+      <div class="course" data-reveal>
+        <h3 class="course-title">Desserts</h3>
+        <ul class="dishes" role="list">
+          <li><p class="dish"><span>Poire pochée au vin épicé</span><span class="price">10&nbsp;€</span></p><p class="dish-desc">Crème glacée vanille, sablé breton.</p></li>
+          <li><p class="dish"><span>Tarte fine aux coings</span><span class="price">10&nbsp;€</span></p><p class="dish-desc">Crème crue, miel de montagne.</p></li>
+          <li><p class="dish"><span>Assiette de fromages affinés</span><span class="price">12&nbsp;€</span></p><p class="dish-desc">Chèvres de la région, confiture de figues.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="menus" id="menus" aria-labelledby="menus-titre">
+    <div class="wrap">
+      <h2 id="menus-titre" class="h2" data-reveal>Deux menus, selon l’heure et l’appétit</h2>
+      <div class="menus-grid">
+        <article class="menu-card menu-midi" data-reveal>
+          <h3>Menu du midi</h3>
+          <p class="menu-when">Du mercredi au vendredi, le midi</p>
+          <p class="menu-desc">Entrée et plat, ou plat et dessert, choisis sur l’ardoise du jour.</p>
+          <p class="menu-price">24&nbsp;€</p>
+        </article>
+        <article class="menu-card menu-saison" data-reveal>
+          <h3>Menu de saison</h3>
+          <p class="menu-when">Tous les services</p>
+          <ol class="menu-steps" role="list">
+            <li>Une entrée de la carte</li>
+            <li>Un plat de la carte</li>
+            <li>Fromages affinés</li>
+            <li>Un dessert de la carte</li>
+          </ol>
+          <div class="menu-foot">
+            <p class="menu-price">46&nbsp;€</p>
+            <p class="menu-desc">Accord mets et vins de la vallée sur demande.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lieu" id="lieu" aria-labelledby="lieu-titre">
+    <div class="wrap lieu-grid">
+      <div class="lieu-visual" data-reveal aria-hidden="true">
+        <!-- Emplacement photos client : salle voûtée et terrasse, format 4:3 -->
+        <svg viewBox="0 0 480 360">
+          <g fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke">
+            <path d="M60 330 V146 M300 330 V146"/>
+            <path d="M44 150 L180 62 L316 150 Z"/>
+            <path d="M58 140 L180 72 L302 140" opacity=".45"/>
+            <path d="M226 92 V66 H244 V104"/>
+            <path d="M146 330 V262 A34 34 0 0 1 214 262 V330"/>
+            <path d="M154 330 V264 A26 26 0 0 1 206 264 V330" opacity=".45"/>
+            <path d="M138 262 A42 42 0 0 1 222 262" opacity=".6"/>
+            <rect x="96" y="176" width="34" height="46"/><path d="M113 176 V222 M96 199 H130 M90 226 H136"/>
+            <rect x="230" y="176" width="34" height="46"/><path d="M247 176 V222 M230 199 H264 M224 226 H270"/>
+            <circle cx="180" cy="122" r="13"/><path d="M167 122 H193 M180 109 V135" opacity=".6"/>
+            <g opacity=".35"><path d="M60 250 H100 M76 270 H120 M60 292 H92 M84 312 H128 M240 250 H300 M226 272 H272 M254 294 H300 M232 314 H280 M60 166 H84 M276 166 H300"/></g>
+            <path d="M300 196 H356 V330 M300 212 H350"/>
+            <circle cx="384" cy="262" r="64"/><circle cx="384" cy="262" r="54" opacity=".5"/><circle cx="384" cy="262" r="9"/>
+            <path d="M384 208 V316 M330 262 H438 M346 224 L422 300 M422 224 L346 300"/>
+            <path d="M384 190 v8 M440 226 l-7 5 M456 262 h-8 M440 298 l-7 -5 M328 226 l7 5 M312 262 h8 M328 298 l7 -5 M384 334 v-8"/>
+            <path d="M20 330 H460"/>
+            <path d="M300 342 C330 336 360 348 390 342 S450 336 480 342" opacity=".7"/>
+            <path d="M310 354 C340 348 370 360 400 354 S460 348 480 354" opacity=".35"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lieu-copy">
+        <h2 id="lieu-titre" class="h2" data-reveal>Une salle voûtée et une terrasse au bord du canal</h2>
+        <p data-reveal>Les meules sont restées dans la salle, la roue tourne encore derrière la vitre. L’été, on dresse les tables dehors, à l’ombre des platanes.</p>
+        <dl class="facts" data-reveal>
+          <div><dt>Terrasse</dt><dd>D’avril à octobre, selon la météo</dd></div>
+          <div><dt>Accès</dt><dd>Salle de plain-pied, accessible en fauteuil</dd></div>
+          <div><dt>Groupes</dt><dd>Privatisation possible, nous consulter</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="infos" id="reserver" aria-labelledby="infos-titre">
+    <div class="wrap infos-grid">
+      <div class="infos-main">
+        <h2 id="infos-titre" class="h2" data-reveal>Réserver une table</h2>
+        <p class="infos-lead" data-reveal>Par téléphone pendant les heures d’ouverture, ou avec le formulaire. Nous confirmons chaque demande.</p>
+        <p class="tel" data-reveal><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><span class="sr-only">Téléphone&nbsp;: </span>04 XX XX XX XX</span></p>
+        <p class="tel-note">Numéro fictif, site de démonstration.</p>
+
+        <div class="hours" data-reveal>
+          <h3>Horaires</h3>
+          <dl>
+            <div><dt>Mercredi au samedi</dt><dd>12&nbsp;h à 13&nbsp;h&nbsp;30, 19&nbsp;h&nbsp;30 à 21&nbsp;h&nbsp;30</dd></div>
+            <div><dt>Dimanche</dt><dd>12&nbsp;h à 14&nbsp;h</dd></div>
+            <div><dt>Lundi et mardi</dt><dd>Fermé</dd></div>
+          </dl>
+        </div>
+        <p class="adresse" data-reveal><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Haute-Provence <span class="muted">(adresse fictive)</span><br>Parking à 50&nbsp;m, à côté de l’église</span></p>
+      </div>
+
+      <form class="form" id="form-resa" novalidate aria-describedby="form-note" data-success="Merci. Ceci est un site de démonstration&nbsp;: aucune réservation n’a été enregistrée.">
+        <h3 class="form-title">Demande de réservation</h3>
+        <p class="form-note" id="form-note">Formulaire de démonstration&nbsp;: aucune donnée n’est envoyée.</p>
+        <div class="field">
+          <label for="r-nom">Nom</label>
+          <input id="r-nom" name="nom" type="text" autocomplete="name" required aria-describedby="r-nom-err">
+          <p class="field-error" id="r-nom-err" hidden>Indiquez votre nom.</p>
+        </div>
+        <div class="field">
+          <label for="r-email">E-mail</label>
+          <input id="r-email" name="email" type="email" autocomplete="email" required aria-describedby="r-email-err">
+          <p class="field-error" id="r-email-err" hidden>Indiquez une adresse e-mail valide.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="r-date">Date</label>
+            <input id="r-date" name="date" type="date" required aria-describedby="r-date-err">
+            <p class="field-error" id="r-date-err" hidden>Choisissez une date.</p>
+          </div>
+          <div class="field">
+            <label for="r-couverts">Couverts</label>
+            <select id="r-couverts" name="couverts">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="field service">
+          <legend>Service</legend>
+          <div class="radios">
+            <label><input type="radio" name="service" value="midi" checked> Midi</label>
+            <label><input type="radio" name="service" value="soir"> Soir</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="r-message">Précisions <span class="opt">(facultatif)</span></label>
+          <textarea id="r-message" name="message" rows="3" aria-describedby="r-message-help"></textarea>
+          <p class="field-help" id="r-message-help">Allergies, poussette, occasion particulière.</p>
+        </div>
+        <button class="btn" type="submit">Envoyer la demande</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">La Table du Moulin</p>
+    <nav aria-label="Navigation de pied de page">
+      <ul>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#menus">Menus</a></li>
+        <li><a href="#lieu">Le lieu</a></li>
+        <li><a href="#reserver">Réserver</a></li>
+      </ul>
+    </nav>
+    <p class="footer-demo">Site de démonstration · marque fictive · conçu et intégré par Jean-François Lopresti · <a href="/agences/">jflopresti.fr/agences/</a></p>
+  </div>
+</footer>
+</body>
+</html>
