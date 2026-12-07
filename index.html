@@ -524,6 +524,23 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
 .sf-bottom{max-width:1100px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid #E5E3DF;font-size:.8rem;color:#595959;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;}
 .sf-bottom a{color:#595959;}
 @media(max-width:900px){.site-footer{padding:2.5rem 1.5rem 1.5rem;}.sf-grid{grid-template-columns:1fr;gap:1.8rem;}}
+
+/* Effets souris (ordinateur uniquement) : boutons aimantés, lumière du haut de page, flèches, soulignement */
+.arr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1);}
+a:hover .arr, button:hover .arr{transform:translateX(5px);}
+#hero{position:relative;isolation:isolate;}
+#hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(600px circle at var(--hx,30%) var(--hy,40%), rgba(232,84,26,0.09), transparent 65%);}
+#hero.lit::before{opacity:1;}
+.magnet{transition:translate .35s cubic-bezier(.2,.7,.2,1), background .2s, box-shadow .2s, border-color .2s, color .2s;}
+.nav-links a, main p a:not([class]), .faq-item p a:not([class]){
+  background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;
+  transition:background-size .35s cubic-bezier(.2,.7,.2,1), color .2s;padding-bottom:2px;}
+.nav-links a:hover, main p a:not([class]):hover, .faq-item p a:not([class]):hover{background-size:100% 1.5px;}
+@media (prefers-reduced-motion: reduce){
+  .arr, .magnet, #hero::before, .nav-links a, main p a{transition:none;}
+  a:hover .arr, button:hover .arr{transform:none;}
+}
 </style>
 </head>
 <body>
@@ -628,31 +645,31 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
       <div class="sit-num">01</div>
       <div class="sit-title">Je n'ai pas de site</div>
       <p class="sit-text">Vos clients vous cherchent sur internet et ne trouvent rien. Je crée un site professionnel, clair et visible pour présenter votre activité et être contacté facilement.</p>
-      <a href="/creation-site/" class="sit-cta">Créer mon site →</a>
+      <a href="/creation-site/" class="sit-cta">Créer mon site <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="sit-card rv d1">
       <div class="sit-num">02</div>
       <div class="sit-title">J'ai un site mais personne ne le voit</div>
       <p class="sit-text">Votre site existe mais n'apparaît pas quand on tape votre métier et votre ville sur Google. Je travaille votre référencement local pour que vos clients vous trouvent avant vos concurrents.</p>
-      <a href="/attirer-visiteurs/" class="sit-cta">Être visible sur Google →</a>
+      <a href="/attirer-visiteurs/" class="sit-cta">Être visible sur Google <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="sit-card rv d2">
       <div class="sit-num">03</div>
       <div class="sit-title">J'ai des visiteurs mais pas de clients</div>
       <p class="sit-text">Les gens arrivent sur votre site et repartent sans vous contacter. J'optimise vos textes, vos boutons et votre parcours pour transformer ces visites en demandes de devis.</p>
-      <a href="/conversion/" class="sit-cta">Convertir mes visiteurs →</a>
+      <a href="/conversion/" class="sit-cta">Convertir mes visiteurs <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="sit-card rv d3">
       <div class="sit-num">04</div>
       <div class="sit-title">Je ne sais pas utiliser les réseaux sociaux</div>
       <p class="sit-text">Facebook, Instagram, LinkedIn : vous savez que vos clients y sont mais vous ne savez pas quoi publier ni comment. En une journée de formation, je vous rends autonome, guide PDF à la clé.</p>
-      <a href="/formation-reseaux-sociaux/" class="sit-cta">Me former aux réseaux →</a>
+      <a href="/formation-reseaux-sociaux/" class="sit-cta">Me former aux réseaux <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="sit-card rv d4">
       <div class="sit-num">05</div>
       <div class="sit-title">Je n'ai pas le temps de m'en occuper</div>
       <p class="sit-text">Publier régulièrement, maintenir le site à jour, suivre Google : vous avez un métier à exercer. Je gère votre site et j'anime vos réseaux chaque semaine, vous n'avez rien à faire.</p>
-      <a href="/abonnement/" class="sit-cta">Déléguer ma présence →</a>
+      <a href="/abonnement/" class="sit-cta">Déléguer ma présence <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -663,7 +680,7 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
     <div class="lbl" style="justify-content:center;">Vous hésitez ?</div>
     <h2 id="diagnostic-title">Vous ne savez pas par où <em style="white-space:nowrap;">commencer ?</em></h2>
     <p>Site, Google, réseaux sociaux, formation ou délégation complète : je vous propose un échange rapide pour analyser votre situation et vous orienter vers ce qui aura le plus d'impact. Gratuit, sans engagement, sans jargon.</p>
-    <a href="#contact" class="diag-btn">Faire un diagnostic gratuit →</a>
+    <a href="#contact" class="diag-btn">Faire un diagnostic gratuit <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -678,25 +695,25 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
       <div class="price-title">Création de site web</div>
       <div class="price-amount">À partir de 1 000 €</div>
       <p class="price-desc">Un site professionnel, clair et visible, livré en 2 à 3 semaines. Design soigné, formulaire de contact, parfait sur mobile.</p>
-      <a href="/creation-site/" class="price-cta">En savoir plus →</a>
+      <a href="/creation-site/" class="price-cta">En savoir plus <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="price-card rv d1">
       <div class="price-title">Visibilité sur Google</div>
       <div class="price-amount">À partir de 700 €</div>
       <p class="price-desc">Apparaître sur Google et attirer des visiteurs qui cherchent ce que vous proposez, sans payer de publicité.</p>
-      <a href="/attirer-visiteurs/" class="price-cta">En savoir plus →</a>
+      <a href="/attirer-visiteurs/" class="price-cta">En savoir plus <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="price-card rv d2">
       <div class="price-title">Amélioration du site</div>
       <div class="price-amount">À partir de 500 €</div>
       <p class="price-desc">Transformer vos visiteurs en clients grâce à un site plus clair, plus convaincant et plus facile à utiliser.</p>
-      <a href="/conversion/" class="price-cta">En savoir plus →</a>
+      <a href="/conversion/" class="price-cta">En savoir plus <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="price-card rv d2">
       <div class="price-title">Formation Réseaux Sociaux</div>
       <div class="price-amount">350 € ou 700 €</div>
       <p class="price-desc">Formation d'une journée en distanciel ou présentiel. Niveau Simple (350€) ou Complet (700€). Guide PDF étape par étape inclus.</p>
-      <a href="/formation-reseaux-sociaux/" class="price-cta">En savoir plus →</a>
+      <a href="/formation-reseaux-sociaux/" class="price-cta">En savoir plus <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -713,7 +730,7 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
         <li>Animation Facebook, Instagram, LinkedIn</li>
         <li>3 posts par semaine</li>
       </ul>
-      <a href="/abonnement/" class="price-cta">En savoir plus →</a>
+      <a href="/abonnement/" class="price-cta">En savoir plus <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="price-card rv abo-card-main featured">
       <div class="price-badge-best">Le plus complet</div>
@@ -727,12 +744,12 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
         <li>5 posts par semaine</li>
         <li>Rapport de performance détaillé</li>
       </ul>
-      <a href="/abonnement/" class="price-cta">En savoir plus →</a>
+      <a href="/abonnement/" class="price-cta">En savoir plus <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 
   <div style="margin-top:1.8rem;text-align:center;">
-    <a href="#contact" class="btn-outline sm">Diagnostic gratuit — 0 € →</a>
+    <a href="#contact" class="btn-outline sm">Diagnostic gratuit — 0 € <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -754,7 +771,7 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
       </div>
       <div class="cas-res">
         <div class="cas-lbl">Le site</div>
-        <p><a href="https://univers-savate.fr/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Voir univers-savate.fr →</a></p>
+        <p><a href="https://univers-savate.fr/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Voir univers-savate.fr <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
     <div class="cas-card rv">
@@ -967,7 +984,7 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
           </select>
         </div>
         <div class="fg"><label for="fm">Votre message (optionnel)</label><textarea id="fm" placeholder="Décrivez votre situation en quelques mots…"></textarea></div>
-        <button class="form-sub" id="formBtn" type="button">Faire un diagnostic gratuit →</button>
+        <button class="form-sub" id="formBtn" type="button">Faire un diagnostic gratuit <span class="arr" aria-hidden="true">→</span></button>
       </div>
       <div class="form-ok" id="formOk">Message envoyé ! Je vous réponds sous 24h.</div>
     </div>
@@ -1214,6 +1231,32 @@ if(window.netlifyIdentity){
   }, {passive:true});
 })();
 
+// ── Effets souris : lumière du haut de page + boutons aimantés (ordinateur uniquement) ──
+(function(){
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero = document.getElementById('hero');
+  if (hero) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--hx', (e.clientX - r.left) + 'px');
+      hero.style.setProperty('--hy', (e.clientY - r.top) + 'px');
+      hero.classList.add('lit');
+    }, {passive:true});
+    hero.addEventListener('pointerleave', () => hero.classList.remove('lit'));
+  }
+  const PULL = 0.25, MAX = 8;
+  document.querySelectorAll('#hero .btn-outline, .diag-btn, .sit-cta, .btn-primary, .ct-link.prim').forEach(btn => {
+    btn.classList.add('magnet');
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = Math.max(-MAX, Math.min(MAX, (e.clientX - (r.left + r.width/2)) * PULL));
+      const y = Math.max(-MAX, Math.min(MAX, (e.clientY - (r.top + r.height/2)) * PULL));
+      btn.style.translate = x + 'px ' + y + 'px';
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.translate = ''; });
+  });
+})();
 // ── Halo qui suit la souris sur les cartes ─────────────
 (function(){
   document.addEventListener('pointermove', e => {
