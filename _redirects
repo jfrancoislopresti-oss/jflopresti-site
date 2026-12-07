@@ -2,12 +2,17 @@
 # Redirections - Cloudflare Pages lit ce fichier a la racine du site
 # ==========================================================================
 
-# ---- Forcer le domaine racine (www -> apex) ----
-https://www.jflopresti.fr/*   https://jflopresti.fr/:splat   301!
+# ---- www -> domaine racine ----
+# Cloudflare Pages N'APPLIQUE PAS les redirections de domaine ecrites ici
+# (« Domain-level redirects » non supportees dans _redirects).
+# La redirection www -> jflopresti.fr se regle dans le tableau de bord
+# Cloudflare : Regles > Redirect Rules (ou Bulk Redirects), 301, en gardant
+# le chemin et les parametres.
 
-# ---- Bloquer l'exposition des fichiers source du depot ----
-# (Cloudflare publie actuellement la racine du depot : ces fichiers sont
-#  accessibles publiquement. On renvoie une 404.)
-/netlify.toml     /404      404
-/README.md        /404      404
-/build-posts.js   /404      404
+# ---- Masquer les fichiers source du depot ----
+# Un code 404 n'est pas accepte dans _redirects (seuls 200/301/302/303/307/308
+# le sont) : l'ancienne regle « 404 » etait ignoree et build-posts.js restait
+# lisible en ligne. On redirige donc vers l'accueil.
+/netlify.toml     /    301
+/README.md        /    301
+/build-posts.js   /    301
