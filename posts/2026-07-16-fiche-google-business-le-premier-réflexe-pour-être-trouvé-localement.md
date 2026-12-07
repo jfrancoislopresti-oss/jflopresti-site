@@ -3,7 +3,7 @@ title: "Fiche Google Business : le premier réflexe pour être trouvé localemen
 seo_title: "Fiche Google Business : le premier réflexe local"
 date: 16/07/2026
 category: Être visible sur Google
-cover: /images/uploads/pourquoi-votre-site-n-apparaît-pas-sur-google-et-comment-y-remédier-vous-avez-fait-créer-votre-site.-vous-êtes-fier-du-résultat.-et-pourtant-quand-vous-tapez-votre-métier-sur-google-vous-n-a-2-.png
+cover: /images/uploads/bandeau-article-2.webp
 emoji: 📝
 excerpt: La fiche Google Business est gratuite, rapide à créer et souvent plus
   efficace qu'un site web pour apparaître dans les recherches locales. Voici

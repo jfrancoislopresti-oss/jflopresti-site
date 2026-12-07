@@ -3,7 +3,7 @@ title: Pourquoi vos visiteurs partent sans vous contacter (et comment y remédie
 seo_title: "Pourquoi vos visiteurs partent sans vous contacter"
 date: 16/07/2026
 category: Améliorer son site
-cover: /images/uploads/pourquoi-votre-site-n-apparaît-pas-sur-google-et-comment-y-remédier-vous-avez-fait-créer-votre-site.-vous-êtes-fier-du-résultat.-et-pourtant-quand-vous-tapez-votre-métier-sur-google-vous-n-a-3-.png
+cover: /images/uploads/bandeau-article-3.webp
 emoji: 📝
 excerpt: Vous avez du trafic sur votre site mais peu de demandes de contact.
   Voici les 5 erreurs les plus fréquentes — et comment les corriger.
