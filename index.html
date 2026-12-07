@@ -440,12 +440,35 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
   .ct-head{font-size:clamp(1.6rem,7vw,2.2rem);}
 }
 
-/* Effets 3D cartes */
+/* Effets des cartes : élévation, halo qui suit la souris, liseré, zoom image */
 .sit-card, .price-card, .cas-card, .blog-card {
-  transform-style: preserve-3d;
-  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  will-change: transform;
+  position: relative;
+  isolation: isolate;
+  transition: border-color .3s ease, box-shadow .35s ease, translate .35s cubic-bezier(.2,.7,.2,1);
+}
+.sit-card::before, .price-card::before, .cas-card::before, .blog-card::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), #1B3A5C);
+  transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1);
+  border-radius: 4px 4px 0 0; z-index: 2; pointer-events: none;
+}
+.sit-card::after, .price-card::after, .cas-card::after, .blog-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(232,84,26,0.10), transparent 60%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.sit-card:hover, .price-card:hover, .cas-card:hover, .blog-card:hover {
+  transform: none; translate: 0 -6px;
+  box-shadow: 0 18px 40px -18px rgba(27,58,92,0.35), 0 6px 16px -8px rgba(232,84,26,0.25);
+}
+.sit-card:hover::before, .price-card:hover::before, .cas-card:hover::before, .blog-card:hover::before { transform: scaleX(1); }
+.sit-card:hover::after, .price-card:hover::after, .cas-card:hover::after, .blog-card:hover::after { opacity: 1; }
+.blog-card .blog-img img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.blog-card:hover .blog-img img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .sit-card, .price-card, .cas-card, .blog-card, .blog-card .blog-img img, .sit-card::before, .price-card::before, .cas-card::before, .blog-card::before { transition: none; }
+  .sit-card:hover, .price-card:hover, .cas-card:hover, .blog-card:hover { translate: none; }
+  .blog-card:hover .blog-img img { transform: none; }
 }
 /* Parallaxe hero */
 .hero-content {
@@ -1191,24 +1214,15 @@ if(window.netlifyIdentity){
   }, {passive:true});
 })();
 
-// ── Tilt 3D + elevation sur les cartes ─────────────
+// ── Halo qui suit la souris sur les cartes ─────────────
 (function(){
-  const TILT = 12;
-  document.querySelectorAll('.sit-card,.price-card,.cas-card,.blog-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const rx = -((e.clientY-(r.top+r.height/2))/(r.height/2))*TILT;
-      const ry = ((e.clientX-(r.left+r.width/2))/(r.width/2))*TILT;
-      card.style.transform = 'perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateZ(12px)';
-      card.style.boxShadow = (-ry*1.5)+'px '+(rx*1.5)+'px 30px rgba(232,84,26,0.25),0 8px 40px rgba(27,58,92,0.15)';
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transition = 'transform .4s ease, box-shadow .4s ease';
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateZ(0)';
-      card.style.boxShadow = '';
-    });
-    card.addEventListener('mouseenter', () => { card.style.transition = 'transform .1s ease, box-shadow .1s ease'; });
-  });
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.sit-card,.price-card,.cas-card,.blog-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, {passive:true});
 })();
 </script>
 <script src="/lang.js" defer></script>
