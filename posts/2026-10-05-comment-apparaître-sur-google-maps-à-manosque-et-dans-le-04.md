@@ -3,7 +3,7 @@ title: "Comment apparaître sur Google Maps à Manosque et dans le 04"
 seo_title: "Apparaître sur Google Maps à Manosque (04)"
 date: 05/10/2026
 category: Être visible sur Google
-cover: /images/uploads/pourquoi-votre-site-n-apparaît-pas-sur-google-et-comment-y-remédier-vous-avez-fait-créer-votre-site.-vous-êtes-fier-du-résultat.-et-pourtant-quand-vous-tapez-votre-métier-sur-google-vous-n-a-1-.png
+cover: /images/uploads/bandeau-article-1.webp
 emoji: 📝
 excerpt: Quand on cherche un artisan près de chez soi, Google affiche d'abord une carte
   et trois fiches. Voici comment y figurer à Manosque et dans le 04.

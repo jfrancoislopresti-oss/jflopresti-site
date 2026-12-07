@@ -108,8 +108,8 @@ const SITE_FOOTER = `<footer class="site-footer">
   <div class="sf-grid">
     <div>
       <div class="sf-logo">Jean-François Lopresti</div>
-      <p>Consultant en présence digitale basé à Manosque (04). Création de site web, référencement Google local, animation et formation réseaux sociaux pour les artisans, commerçants et indépendants des Alpes-de-Haute-Provence et de la région PACA.</p>
-      <p><a class="sf-tel" href="tel:${PHONE_TEL}">${PHONE}</a><br><a href="mailto:contact@jflopresti.fr">contact@jflopresti.fr</a><br>Manosque, Alpes-de-Haute-Provence</p>
+      <p>Consultant en présence digitale basé à Oraison, près de Manosque (04). Création de site web, référencement Google local, animation et formation réseaux sociaux pour les artisans, commerçants et indépendants des Alpes-de-Haute-Provence et de la région PACA.</p>
+      <p><a class="sf-tel" href="tel:${PHONE_TEL}">${PHONE}</a><br><a href="mailto:contact@jflopresti.fr">contact@jflopresti.fr</a><br>Oraison, près de Manosque (04)<br><a href="https://www.google.com/maps?cid=7703417465021510741" target="_blank" rel="noopener">Voir ma fiche Google</a></p>
     </div>
     <div class="sf-col" role="navigation" aria-label="Services"><div class="sf-t">Services</div><ul><li><a href="/creation-site/">Création de site web</a></li><li><a href="/attirer-visiteurs/">Référencement Google local</a></li><li><a href="/conversion/">Amélioration de site web</a></li><li><a href="/formation-reseaux-sociaux/">Formation réseaux sociaux</a></li><li><a href="/abonnement/">Gestion site &amp; réseaux sociaux</a></li><li><a href="/creation-site-restaurant/">Site internet pour restaurant</a></li><li><a href="/creation-site-artisan/">Site internet pour artisan</a></li><li><a href="/creation-site-hebergement/">Site internet gîte &amp; hôtel</a></li><li><a href="/creation-site-producteur-local/">Site internet producteur local</a></li><li><a href="/creation-site-profession-liberale/">Site internet profession libérale</a></li><li><a href="/prix-creation-site-internet/">Prix d'un site internet</a></li><li><a href="/blog/">Blog &amp; conseils</a></li></ul></div>
     <div class="sf-col" role="navigation" aria-label="Zone d'intervention"><div class="sf-t">Où j'interviens</div><ul><li><a href="/creation-site-web-manosque/">Site internet &amp; SEO à Manosque</a></li><li><a href="/creation-site-web-forcalquier/">Site internet &amp; SEO à Forcalquier</a></li><li><a href="/creation-site-web-oraison/">Site internet &amp; SEO à Oraison</a></li><li><a href="/creation-site-web-digne-les-bains/">Site internet &amp; SEO à Digne-les-Bains</a></li><li><a href="/creation-site-web-sisteron/">Site internet &amp; SEO à Sisteron</a></li><li><a href="/creation-site-web-pertuis/">Site internet &amp; SEO à Pertuis</a></li><li><a href="/creation-site-web-greoux-les-bains/">Site internet &amp; SEO à Gréoux-les-Bains</a></li><li><a href="/creation-site-web-apt/">Site internet &amp; SEO à Apt</a></li></ul></div>
@@ -155,7 +155,8 @@ const articles = files.map(filename => {
   const seoTitle = (() => { const t = meta.seo_title || title; return t.length + SUFFIX.length <= 66 ? t + SUFFIX : cutAtWord(t, 66 - SUFFIX.length) + SUFFIX; })();
   const seoDesc = cutAtWord(meta.seo_description || excerpt, 155);
   const dateIso = isoDate(meta.date, filename);
-  const image = cover ? SITE + encodeURI(cover) : OG_IMAGE;
+  // og:image : PNG/JPG uniquement (WebP mal pris en charge par certains réseaux sociaux)
+  const image = cover && /\.(png|jpe?g)$/i.test(cover) ? SITE + encodeURI(cover) : OG_IMAGE;
 
   // Lien vers le formulaire selon la catégorie
   const categoryToSituation = {
@@ -233,8 +234,8 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:
 .art-body h3{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin:2rem 0 .7rem;color:#1B3A5C;}
 .art-body p{margin-bottom:1.2rem;}
 .art-body ul{list-style:none;padding:0;margin-bottom:1.2rem;}
-.art-body ul li{padding:.4rem 0;border-bottom:1px solid var(--border);display:flex;gap:.6rem;align-items:flex-start;}
-.art-body ul li::before{content:'›';color:var(--accent);font-size:1rem;flex-shrink:0;margin-top:.05rem;}
+.art-body ul li{padding:.4rem 0 .4rem 1.1rem;border-bottom:1px solid var(--border);position:relative;}
+.art-body ul li::before{content:'›';color:var(--accent);font-size:1rem;position:absolute;left:0;top:.4rem;}
 .art-body strong{color:var(--text);font-weight:600;}
 .art-body a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(232,84,26,.3);transition:border-color .2s;}
 .art-body a:hover{border-color:var(--accent);}
@@ -259,13 +260,13 @@ ${SITE_FOOTER_CSS}
     <span class="art-cat">${esc(meta.category || 'Conseils')}</span>
     <time class="art-date" datetime="${dateIso}">${esc(meta.date || '')}</time>
   </div>
-  ${cover ? `<img src="${cover}" alt="${esc(title)}" class="art-cover">` : ''}
+  ${cover ? `<img src="${cover}" alt="${esc(title)}" class="art-cover" width="1200" height="350" fetchpriority="high" decoding="async">` : ''}
   <h1>${esc(title)}</h1>
   ${excerpt ? `<p class="art-excerpt">${esc(excerpt)}</p>` : ''}
   <div class="art-body">${mdToHtml(body)}</div>
   <aside class="local-cta">
     <h2>Vous êtes dans les Alpes-de-Haute-Provence ?</h2>
-    <p>Je suis Jean-François Lopresti, consultant en présence digitale basé à Manosque. J'aide les artisans, commerçants et indépendants du 04 et de PACA à trouver des clients grâce à internet : <a href="/creation-site/">création de site web</a>, <a href="/attirer-visiteurs/">référencement Google local</a> et <a href="/formation-reseaux-sociaux/">réseaux sociaux</a>.</p>
+    <p>Je suis Jean-François Lopresti, consultant en présence digitale basé à Oraison, près de Manosque. J'aide les artisans, commerçants et indépendants du 04 et de PACA à trouver des clients grâce à internet : <a href="/creation-site/">création de site web</a>, <a href="/attirer-visiteurs/">référencement Google local</a> et <a href="/formation-reseaux-sociaux/">réseaux sociaux</a>.</p>
     <p>Le premier diagnostic est gratuit : <a href="${contactUrl}">écrivez-moi</a> ou appelez le <a href="tel:${PHONE_TEL}">${PHONE}</a>.</p>
   </aside>
   <div class="art-footer">
