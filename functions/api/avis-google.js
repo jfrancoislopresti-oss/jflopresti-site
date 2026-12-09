@@ -1,81 +1,109 @@
 /* =====================================================================
    /api/avis-google — Cloudflare Pages Function
-   Lit en direct la note et les avis de la fiche Google « Jean-François
-   Lopresti » via l'API Google Places (New) et les renvoie au carrousel
-   de l'accueil. La clé API reste côté serveur (jamais dans la page).
+   Lit en direct les avis de la fiche Google « Jean-François Lopresti »
+   avec l'API officielle Google Business Profile (gratuite, sans carte
+   bancaire, réservée au propriétaire de la fiche) et les renvoie au
+   carrousel de l'accueil. Les secrets restent côté serveur.
 
    Variables à définir dans Cloudflare Pages > Settings > Variables :
-   - GOOGLE_PLACES_KEY : clé API (restreinte à « Places API (New) »)
-   - GOOGLE_PLACE_ID   : identifiant de la fiche (ChIJ…). Facultatif :
-     sans lui, la fonction retrouve la fiche par recherche texte.
+   - GBP_CLIENT_ID, GBP_CLIENT_SECRET : client OAuth (Google Cloud)
+   - GBP_REFRESH_TOKEN : jeton longue durée du compte propriétaire
+   - GBP_ACCOUNT_ID, GBP_LOCATION_ID : identifiants numériques
    ===================================================================== */
 
-const SEARCH_QUERY = 'Jean-François Lopresti, Oraison';
-const PHONE = '+33 6 46 63 40 73';
+const MAPS_URI = 'https://www.google.com/maps?cid=7703417465021510741';
+const STARS = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
 
 function json(body, status, maxAge) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': maxAge ? 'private, max-age=' + maxAge : 'no-store',
+      'Cache-Control': maxAge ? 'public, max-age=' + maxAge : 'no-store',
       'X-Robots-Tag': 'noindex'
     }
   });
 }
 
-async function findPlaceId(key) {
-  const r = await fetch('https://places.googleapis.com/v1/places:searchText', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Goog-Api-Key': key,
-      'X-Goog-FieldMask': 'places.id,places.internationalPhoneNumber'
-    },
-    body: JSON.stringify({ textQuery: SEARCH_QUERY, languageCode: 'fr', regionCode: 'FR' })
-  });
-  if (!r.ok) return null;
-  const d = await r.json();
-  const list = d.places || [];
-  const match = list.find(p => (p.internationalPhoneNumber || '').replace(/\s/g, '') === PHONE.replace(/\s/g, ''));
-  return (match || list[0] || {}).id || null;
+// « il y a 3 semaines », comme sur Google
+function relative(iso, now) {
+  const d = Math.max(0, (now - Date.parse(iso)) / 86400000);
+  if (d < 1) return "aujourd'hui";
+  if (d < 2) return 'hier';
+  if (d < 7) return 'il y a ' + Math.floor(d) + ' jours';
+  if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? 'il y a une semaine' : 'il y a ' + w + ' semaines'; }
+  if (d < 365) { const m = Math.floor(d / 30); return m === 1 ? 'il y a un mois' : 'il y a ' + m + ' mois'; }
+  const y = Math.floor(d / 365); return y === 1 ? 'il y a un an' : 'il y a ' + y + ' ans';
 }
 
-export async function onRequestGet({ env }) {
-  const key = env.GOOGLE_PLACES_KEY;
-  if (!key) return json({ error: 'not_configured' }, 503);
+// Google ajoute parfois sa traduction : on garde le texte d'origine
+function original(comment) {
+  if (!comment) return '';
+  const o = comment.split('(Original)');
+  if (o.length > 1) return o[1].trim();
+  return comment.split('(Translated by Google)')[0].trim();
+}
+
+async function accessToken(env) {
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: env.GBP_CLIENT_ID,
+      client_secret: env.GBP_CLIENT_SECRET,
+      refresh_token: env.GBP_REFRESH_TOKEN,
+      grant_type: 'refresh_token'
+    })
+  });
+  if (!r.ok) return null;
+  return (await r.json()).access_token || null;
+}
+
+async function build(env) {
+  const token = await accessToken(env);
+  if (!token) return [{ error: 'oauth_failed' }, 502];
+  const url = 'https://mybusiness.googleapis.com/v4/accounts/' + env.GBP_ACCOUNT_ID +
+    '/locations/' + env.GBP_LOCATION_ID + '/reviews?pageSize=50&orderBy=updateTime%20desc';
+  const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+  if (!r.ok) return [{ error: 'google_' + r.status }, 502];
+  const d = await r.json();
+  const now = Date.now();
+  const reviews = (d.reviews || []).map(v => {
+    const who = v.reviewer || {};
+    return {
+      author: who.isAnonymous ? 'Client Google' : (who.displayName || 'Client Google'),
+      authorUri: '',
+      photo: who.isAnonymous ? '' : (who.profilePhotoUrl || ''),
+      rating: STARS[v.starRating] || 0,
+      text: original(v.comment),
+      when: relative(v.createTime, now),
+      uri: MAPS_URI
+    };
+  }).filter(v => v.text);
+  return [{
+    rating: d.averageRating || null,
+    count: d.totalReviewCount || 0,
+    mapsUri: MAPS_URI,
+    reviews
+  }, 200];
+}
+
+export async function onRequestGet({ env, request, waitUntil }) {
+  const need = ['GBP_CLIENT_ID', 'GBP_CLIENT_SECRET', 'GBP_REFRESH_TOKEN', 'GBP_ACCOUNT_ID', 'GBP_LOCATION_ID'];
+  if (need.some(k => !env[k])) return json({ error: 'not_configured' }, 503);
+
+  // Cache d'une heure côté Cloudflare : peu d'appels à Google,
+  // et un nouvel avis apparaît sur le site dans l'heure.
+  const cache = caches.default;
+  const key = new Request(new URL('/api/avis-google', request.url).toString());
+  const hit = await cache.match(key);
+  if (hit) return hit;
 
   try {
-    const placeId = env.GOOGLE_PLACE_ID || await findPlaceId(key);
-    if (!placeId) return json({ error: 'place_not_found' }, 502);
-
-    const r = await fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId) + '?languageCode=fr', {
-      headers: {
-        'X-Goog-Api-Key': key,
-        'X-Goog-FieldMask': 'rating,userRatingCount,googleMapsUri,reviews'
-      }
-    });
-    if (!r.ok) return json({ error: 'google_' + r.status }, 502);
-    const p = await r.json();
-
-    const reviews = (p.reviews || []).map(v => ({
-      author: (v.authorAttribution || {}).displayName || 'Client Google',
-      authorUri: (v.authorAttribution || {}).uri || '',
-      photo: (v.authorAttribution || {}).photoUri || '',
-      rating: v.rating || 0,
-      text: ((v.originalText || v.text) || {}).text || '',
-      when: v.relativePublishTimeDescription || '',
-      uri: v.googleMapsUri || ''
-    })).filter(v => v.text);
-
-    // Pas de mise en cache longue : les conditions Google Maps limitent le
-    // stockage des contenus. Le navigateur garde la réponse 30 min au plus.
-    return json({
-      rating: p.rating || null,
-      count: p.userRatingCount || 0,
-      mapsUri: p.googleMapsUri || '',
-      reviews
-    }, 200, 1800);
+    const [body, status] = await build(env);
+    const res = json(body, status, status === 200 ? 3600 : 0);
+    if (status === 200) waitUntil(cache.put(key, res.clone()));
+    return res;
   } catch (e) {
     return json({ error: 'fetch_failed' }, 502);
   }
