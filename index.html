@@ -237,7 +237,7 @@ section,header{position:relative;padding:7rem 4rem;display:flex;flex-direction:c
 .lbl::before{content:'';display:inline-block;width:28px;height:2px;background:var(--accent);border-radius:2px;}
 
 /* HERO */
-#hero{min-height:100vh;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;background:#FFFFFF;}
+#hero{min-height:100vh;padding:6rem 4rem 5rem;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;background:#FFFFFF;}
 .hero-content{max-width:580px;}
 .hero-tag{font-size:.75rem;font-weight:600;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:.6rem;}
 h1 .hero-tag{display:flex;width:fit-content;font-family:'Inter',sans-serif;line-height:1.5;}
@@ -498,10 +498,6 @@ footer{padding:2.5rem 4rem;border-top:1.5px solid var(--border);display:flex;jus
   .sit-card, .price-card, .cas-card, .blog-card, .blog-card .blog-img img, .sit-card::before, .price-card::before, .cas-card::before, .blog-card::before { transition: none; }
   .sit-card:hover, .price-card:hover, .cas-card:hover, .blog-card:hover { translate: none; }
   .blog-card:hover .blog-img img { transform: none; }
-}
-/* Parallaxe hero */
-.hero-content {
-  will-change: transform;
 }
 /* Section titles parallax */
 .lbl, h2 {
@@ -1266,8 +1262,6 @@ if(window.netlifyIdentity){
 // ── Parallaxe au scroll ─────────────────────────────
 (function(){
   const els = [
-    {sel:'#hero .hero-content', speed:.25},
-    {sel:'#hero .hero-visual', speed:.4},
     {sel:'#situation h2', speed:.1},
     {sel:'#pricing h2', speed:.1},
     {sel:'#methode h2', speed:.08},
