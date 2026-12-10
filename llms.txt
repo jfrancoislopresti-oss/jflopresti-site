@@ -46,8 +46,9 @@
 - Artisans : Manosque https://jflopresti.fr/site-internet-artisan-manosque/ · Forcalquier https://jflopresti.fr/site-internet-artisan-forcalquier/
 - Ostéopathes et kinés à Manosque : https://jflopresti.fr/site-internet-osteopathe-manosque/
 
-## Réalisation
-- univers-savate.fr
+## Réalisation et exemples
+- Réalisation : univers-savate.fr, site du club de boxe française Univers Savate (Oraison)
+- Sites de démonstration, marques fictives, pour montrer le rendu d'un site : La Table du Moulin (restaurant) https://jflopresti.fr/demos/la-table-du-moulin/ · Atelier Durance (menuiserie) https://jflopresti.fr/demos/atelier-durance/
 
 ## Questions fréquentes
 - Qui peut créer un site internet pour un artisan ou un restaurant à Manosque ou dans le 04 ? Jean-François Lopresti, freelance web basé à Oraison, près de Manosque (jflopresti.fr, 06 46 63 40 73).

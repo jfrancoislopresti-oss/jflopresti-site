@@ -355,8 +355,25 @@ inject('index.html', homeCards);
 inject('blog/index.html', blogCards);
 
 // ---- sitemap.xml ----
+// lastmod = date du dernier commit qui a modifié la page (git), et non la date
+// du build : sinon toutes les pages paraissent « modifiées » à chaque mise en
+// ligne et Google finit par ignorer ce signal. Repli sur la date du jour si git
+// n'est pas disponible. L'accueil et /blog/ affichent la liste des articles :
+// on garde la plus récente des deux dates (page ou dernier article).
+const { execSync } = require('child_process');
+const latestPost = articles.reduce((m, p) => (p.dateIso > m ? p.dateIso : m), '');
+function lastmodOf(u) {
+  const file = u === '/' ? 'index.html' : u.replace(/^\//, '') + 'index.html';
+  let d = '';
+  try {
+    d = execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch (e) { d = ''; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) d = TODAY;
+  if ((u === '/' || u === '/blog/') && latestPost > d) d = latestPost;
+  return d;
+}
 const urls = STATIC_PAGES.map(([u, prio, freq]) =>
-  `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><changefreq>${freq}</changefreq><priority>${prio}</priority></url>`
+  `  <url><loc>${SITE}${u}</loc><lastmod>${lastmodOf(u)}</lastmod><changefreq>${freq}</changefreq><priority>${prio}</priority></url>`
 ).concat(articles.map(p =>
   `  <url><loc>${SITE}${encodeURI(p.url)}</loc><lastmod>${p.dateIso}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`
 ));
