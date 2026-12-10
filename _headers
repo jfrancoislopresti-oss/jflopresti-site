@@ -12,7 +12,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), accelerometer=(), gyroscope=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*.githubusercontent.com; font-src 'self' data: https://fonts.gstatic.com https://unpkg.com; connect-src 'self' https://api.web3forms.com https://api.github.com https://cms-oauth.jfrancoislopresti.workers.dev https://*.githubusercontent.com https://unpkg.com; frame-src 'self' blob:; child-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*.githubusercontent.com https://*.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com https://unpkg.com; connect-src 'self' https://api.web3forms.com https://api.github.com https://cms-oauth.jfrancoislopresti.workers.dev https://*.githubusercontent.com https://unpkg.com; frame-src 'self' blob:; child-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
 # Sources Markdown des articles (posts/AAAA-MM-JJ-*.md) : publiees telles quelles
 # par Cloudflare, elles doublonnent les articles HTML. On demande aux moteurs
