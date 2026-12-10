@@ -182,12 +182,12 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"Combien coûte la création d'un site web dans les Alpes-de-Haute-Provence ?","acceptedAnswer":{"@type":"Answer","text":"La création d'un site web professionnel commence à partir de 1 000 € avec Jean-François Lopresti, consultant basé à Oraison, près de Manosque (04). Le site est livré en 2 à 3 semaines, optimisé pour Google et parfait sur mobile. Intervention à Manosque, Oraison, Forcalquier, Apt, Digne-les-Bains et dans toute la région PACA."}},
-    {"@type":"Question","name":"Comment être visible sur Google quand on est artisan dans le 04 ?","acceptedAnswer":{"@type":"Answer","text":"Pour apparaître sur Google quand un client tape votre métier et votre ville (par exemple « plombier Manosque »), il faut un site bien structuré, des textes adaptés aux recherches locales, une fiche Google Business optimisée et un travail régulier sur le contenu. Jean-François Lopresti propose ce référencement local à partir de 700 €."}},
-    {"@type":"Question","name":"Qui peut animer mes réseaux sociaux à Manosque ou dans les Alpes-de-Haute-Provence ?","acceptedAnswer":{"@type":"Answer","text":"Jean-François Lopresti propose un abonnement mensuel d'animation de réseaux sociaux (Facebook, Instagram, LinkedIn) pour les artisans, commerçants et indépendants du 04 et de la région PACA. À partir de 500 €/mois avec 3 publications par semaine, ou 800 €/mois avec 5 publications par semaine. La maintenance du site web et le suivi SEO sont inclus."}},
-    {"@type":"Question","name":"Existe-t-il une formation aux réseaux sociaux pour les entrepreneurs dans le 04 ?","acceptedAnswer":{"@type":"Answer","text":"Oui, Jean-François Lopresti propose une formation d'une journée aux réseaux sociaux (Facebook, Instagram, LinkedIn) en présentiel dans les Alpes-de-Haute-Provence et la région PACA, ou à distance. Niveau Simple à 350 € ou niveau Complet à 700 €, avec un guide PDF étape par étape inclus."}},
-    {"@type":"Question","name":"Comment transformer les visiteurs de mon site en clients ?","acceptedAnswer":{"@type":"Answer","text":"Transformer les visiteurs en clients passe par un message clair compris en 5 secondes, des boutons de contact bien placés, un formulaire simple et un site qui inspire confiance. Jean-François Lopresti audite et améliore votre site existant à partir de 500 €."}},
-    {"@type":"Question","name":"Dans quelles villes intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Basé à Oraison, près de Manosque, Jean-François Lopresti se déplace dans toutes les Alpes-de-Haute-Provence (Oraison, Forcalquier, Digne-les-Bains, Sisteron, Gréoux-les-Bains), dans le Vaucluse (Apt, Pertuis, Cavaillon, L'Isle-sur-la-Sorgue, Avignon) et dans toute la région PACA (Aix-en-Provence, Marseille, Toulon, Gap). Les prestations et formations sont également possibles à distance partout en France."}}
+    {"@type":"Question","name":"Combien coûte la création d'un site web dans les Alpes-de-Haute-Provence ?","acceptedAnswer":{"@type":"Answer","text":"À partir de 1 000 €. Le site est livré en 2 à 3 semaines, optimisé pour Google et parfait sur mobile. Le tarif exact dépend du nombre de pages et des fonctionnalités : on en discute lors du diagnostic gratuit."}},
+    {"@type":"Question","name":"Comment apparaître sur Google quand on tape mon métier et ma ville ?","acceptedAnswer":{"@type":"Answer","text":"C'est du référencement local : un site bien structuré, des textes qui reprennent les mots que vos clients tapent (« électricien Forcalquier », « coiffeur Oraison »…), une fiche Google Business soignée et du contenu régulier. C'est ce que je mets en place à partir de 700 €."}},
+    {"@type":"Question","name":"Qui peut gérer mes réseaux sociaux si je n'ai pas le temps ?","acceptedAnswer":{"@type":"Answer","text":"Moi. Avec l'abonnement mensuel, j'anime vos comptes Facebook, Instagram et LinkedIn (3 ou 5 publications par semaine), je réponds aux commentaires, je maintiens votre site et je suis votre visibilité Google. À partir de 500 €/mois, sans engagement de durée."}},
+    {"@type":"Question","name":"Je préfère apprendre à le faire moi-même, c'est possible ?","acceptedAnswer":{"@type":"Answer","text":"Oui, c'est exactement le but de la formation réseaux sociaux : une journée, en présentiel chez vous ou à distance, pour repartir autonome avec un guide PDF étape par étape. Niveau Simple à 350 € pour démarrer, niveau Complet à 700 € pour aller plus loin (publicité, planification, LinkedIn B2B)."}},
+    {"@type":"Question","name":"J'ai déjà un site mais il ne me rapporte rien, que faire ?","acceptedAnswer":{"@type":"Answer","text":"Souvent le problème n'est pas le trafic mais la conversion : message pas clair, bouton de contact introuvable, formulaire trop long. J'audite votre site et je corrige ce qui bloque, à partir de 500 €."}},
+    {"@type":"Question","name":"Vous vous déplacez ou tout se fait à distance ?","acceptedAnswer":{"@type":"Answer","text":"Les deux. Je travaille principalement à distance, ce qui me permet d'être réactif et de garder des tarifs raisonnables. Mais je me déplace volontiers à Manosque, Oraison, Forcalquier, Apt, Digne et dans toute la région PACA pour vous rencontrer ou pour les formations en présentiel."}}
   ]
 }
 </script>
@@ -315,6 +315,35 @@ h2 em{font-style:normal;color:var(--accent);}
 .cas-bloc ul li::before{content:'—';color:var(--accent);flex-shrink:0;}
 .cas-res{margin-top:auto;padding:.9rem;background:var(--accent-l);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;}
 .cas-res .cas-lbl{color:var(--accent);}
+.avis-wrap{grid-column:1/-1;background:rgba(255,255,255,0.85);border:1.5px solid var(--border);border-radius:4px;padding:2rem;}
+.avis-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;}
+.avis-score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;}
+.avis-note{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#1B3A5C;line-height:1;}
+.avis-stars{color:#F4B400;font-size:1.1rem;letter-spacing:.1em;}
+.avis-count{font-size:.82rem;color:var(--muted);}
+.avis-link{font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;}
+.avis-link:hover{text-decoration:underline;}
+.avis-wrap [hidden]{display:none!important;}
+.avis-viewport{overflow:hidden;}
+.avis-track{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;}
+.avis-track::-webkit-scrollbar{display:none;}
+.avis-card{flex:0 0 calc((100% - 3rem)/3);scroll-snap-align:start;margin:0;padding:1.4rem 1.5rem;background:var(--accent-l);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;display:flex;flex-direction:column;gap:.8rem;min-width:0;}
+.avis-who{display:flex;align-items:center;gap:.7rem;}
+.avis-who img,.avis-ini{width:38px;height:38px;border-radius:50%;flex-shrink:0;object-fit:cover;}
+.avis-ini{display:flex;align-items:center;justify-content:center;background:#1B3A5C;color:#fff;font-weight:600;font-size:.9rem;}
+.avis-name{font-size:.85rem;font-weight:600;color:#1B3A5C;text-decoration:none;}
+a.avis-name:hover{text-decoration:underline;}
+.avis-meta{font-size:.75rem;color:var(--muted);}
+.avis-meta .avis-stars{font-size:.85rem;margin-right:.35rem;}
+.avis-card blockquote{margin:0;font-size:.88rem;color:var(--text);line-height:1.7;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;}
+.avis-more{font-size:.75rem;font-weight:600;color:var(--accent);text-decoration:none;margin-top:auto;}
+.avis-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;flex-wrap:wrap;}
+.avis-src{font-size:.75rem;color:var(--muted);}
+.avis-ctrl{display:flex;gap:.5rem;}
+.avis-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:#fff;color:#1B3A5C;font-size:1rem;cursor:pointer;transition:border-color .2s,color .2s;}
+.avis-btn:hover,.avis-btn:focus-visible{border-color:var(--accent);color:var(--accent);}
+@media(max-width:1100px){.avis-card{flex-basis:calc((100% - 1.5rem)/2);}}
+@media(max-width:700px){.avis-card{flex-basis:88%;}.avis-wrap{padding:1.5rem;}}
 .cas-res li{color:var(--accent-h)!important;}
 
 /* METHODE */
@@ -777,6 +806,26 @@ a:hover .arr, button:hover .arr{transform:translateX(5px);}
         <p><a href="https://univers-savate.fr/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Voir univers-savate.fr <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
+    <div class="avis-wrap rv" id="avis">
+      <div class="avis-head">
+        <div class="avis-score">
+          <span class="avis-note" id="avisNote" hidden></span>
+          <span class="avis-stars" id="avisStars" role="img" aria-label="5 étoiles sur 5" hidden>★★★★★</span>
+          <span class="avis-count">Avis clients sur Google</span>
+        </div>
+        <a class="avis-link" id="avisLink" href="https://www.google.com/maps?cid=7703417465021510741" target="_blank" rel="noopener">Voir les avis sur Google <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="avis-viewport" id="avisViewport" hidden>
+        <div class="avis-track" id="avisTrack" aria-live="polite"></div>
+      </div>
+      <div class="avis-foot" id="avisFoot" hidden>
+        <span class="avis-src">Avis publiés sur Google Maps, affichés en direct.</span>
+        <span class="avis-ctrl">
+          <button type="button" class="avis-btn" id="avisPrev" aria-label="Avis précédent">←</button>
+          <button type="button" class="avis-btn" id="avisNext" aria-label="Avis suivant">→</button>
+        </span>
+      </div>
+    </div>
     <div class="cas-card rv">
       <div class="cas-badge">Exemple 01</div>
       <div class="cas-title">Un artisan qui n'apparaissait pas sur Google</div>
@@ -1008,7 +1057,7 @@ a:hover .arr, button:hover .arr{transform:translateX(5px);}
     <div class="sf-col" role="navigation" aria-label="Zone d'intervention"><div class="sf-t">Où j'interviens</div><ul><li><a href="/creation-site-web-manosque/">Site internet &amp; SEO à Manosque</a></li><li><a href="/creation-site-web-forcalquier/">Site internet &amp; SEO à Forcalquier</a></li><li><a href="/creation-site-web-oraison/">Site internet &amp; SEO à Oraison</a></li><li><a href="/creation-site-web-digne-les-bains/">Site internet &amp; SEO à Digne-les-Bains</a></li><li><a href="/creation-site-web-sisteron/">Site internet &amp; SEO à Sisteron</a></li><li><a href="/creation-site-web-pertuis/">Site internet &amp; SEO à Pertuis</a></li><li><a href="/creation-site-web-greoux-les-bains/">Site internet &amp; SEO à Gréoux-les-Bains</a></li><li><a href="/creation-site-web-apt/">Site internet &amp; SEO à Apt</a></li></ul></div>
   </div>
 </div>
-<div class="sf-niche" style="max-width:1100px;margin:0 auto;padding:2rem clamp(1.5rem,4vw,4rem) 0;"><div style="font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8541A;margin-bottom:.8rem;">Par métier et par ville</div><p style="line-height:2.1;margin:0;"><a href="/site-internet-restaurant-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Manosque</a> · <a href="/site-internet-restaurant-forcalquier/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Forcalquier</a> · <a href="/site-internet-restaurant-oraison/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Oraison</a> · <a href="/site-internet-restaurant-sisteron/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Sisteron</a> · <a href="/site-internet-restaurant-digne-les-bains/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Digne-les-Bains</a> · <a href="/site-internet-gite-greoux-les-bains/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Gîte Gréoux-les-Bains</a> · <a href="/site-internet-artisan-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Artisan Manosque</a> · <a href="/site-internet-artisan-forcalquier/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Artisan Forcalquier</a> · <a href="/site-internet-osteopathe-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Ostéopathe Manosque</a></p></div>
+<div class="sf-niche" style="max-width:1100px;margin:0 auto;padding:2rem clamp(1.5rem,4vw,4rem) 0;"><div style="font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8541A;margin-bottom:.8rem;">Par métier et par ville</div><p style="line-height:2.1;margin:0;"><a href="/site-internet-restaurant-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Manosque</a> · <a href="/site-internet-restaurant-forcalquier/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Forcalquier</a> · <a href="/site-internet-restaurant-oraison/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Oraison</a> · <a href="/site-internet-restaurant-sisteron/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Sisteron</a> · <a href="/site-internet-restaurant-digne-les-bains/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Restaurant Digne-les-Bains</a> · <a href="/site-internet-pizzeria-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Pizzeria Manosque</a> · <a href="/site-internet-gite-greoux-les-bains/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Gîte Gréoux-les-Bains</a> · <a href="/site-internet-hotel-greoux-les-bains/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Hôtel Gréoux-les-Bains</a> · <a href="/site-internet-artisan-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Artisan Manosque</a> · <a href="/site-internet-artisan-forcalquier/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Artisan Forcalquier</a> · <a href="/site-internet-osteopathe-manosque/" style="color:#3A3A3A;text-decoration:none;font-size:.88rem;white-space:nowrap;">Site internet Ostéopathe Manosque</a></p></div>
 <footer>
   <div class="ft-left">
     <div class="ft-copy">© 2026 Jean-François Lopresti — Tous droits réservés</div>
@@ -1273,5 +1322,72 @@ if(window.netlifyIdentity){
 })();
 </script>
 <script src="/lang.js" defer></script>
+<script>
+/* Avis Google en direct (via /api/avis-google) : carrousel défilant */
+(function(){
+  var box=document.getElementById('avis'); if(!box) return;
+  var track=document.getElementById('avisTrack'), vp=document.getElementById('avisViewport'),
+      foot=document.getElementById('avisFoot'), timer=null, paused=false, loaded=false;
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(t,c,txt){var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e;}
+  function stars(n){n=Math.round(n||0); return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);}
+  function card(r){
+    var f=el('figure','avis-card'), who=el('div','avis-who');
+    if(r.photo){var im=el('img'); im.src=r.photo; im.alt=''; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.width=38; im.height=38; who.appendChild(im);}
+    else who.appendChild(el('span','avis-ini',(r.author||'?').charAt(0).toUpperCase()));
+    var id=el('div'), nm=r.authorUri?el('a','avis-name',r.author):el('span','avis-name',r.author);
+    if(r.authorUri){nm.href=r.authorUri; nm.target='_blank'; nm.rel='noopener';}
+    var meta=el('div','avis-meta'), st=el('span','avis-stars',stars(r.rating));
+    st.setAttribute('role','img'); st.setAttribute('aria-label',(r.rating||0)+' étoiles sur 5');
+    meta.appendChild(st); meta.appendChild(document.createTextNode(r.when||''));
+    id.appendChild(nm); id.appendChild(meta); who.appendChild(id); f.appendChild(who);
+    var q=el('blockquote',null,r.text); q.lang='fr'; f.appendChild(q);
+    if(r.uri){var m=el('a','avis-more','Lire sur Google →'); m.href=r.uri; m.target='_blank'; m.rel='noopener'; f.appendChild(m);}
+    return f;
+  }
+  function step(dir){
+    var c=track.querySelector('.avis-card'); if(!c) return;
+    var w=c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||24);
+    var max=track.scrollWidth-track.clientWidth-2;
+    if(dir>0 && track.scrollLeft>=max) track.scrollTo({left:0}); else if(dir<0 && track.scrollLeft<=0) track.scrollTo({left:max});
+    else track.scrollBy({left:dir*w});
+  }
+  function overflowing(){return track.scrollWidth>track.clientWidth+4;}
+  function play(){ if(reduce||timer) return; timer=setInterval(function(){ if(!paused && overflowing()) step(1); },5500); }
+  ['mouseenter','focusin','touchstart'].forEach(function(e){box.addEventListener(e,function(){paused=true;},{passive:true});});
+  ['mouseleave','focusout'].forEach(function(e){box.addEventListener(e,function(){paused=false;});});
+  document.getElementById('avisPrev').addEventListener('click',function(){step(-1);});
+  document.getElementById('avisNext').addEventListener('click',function(){step(1);});
+  function render(d){
+    if(!d || !d.reviews || !d.reviews.length) return;
+    if(d.rating){var n=document.getElementById('avisNote'); n.textContent=String(d.rating.toFixed(1)).replace('.',','); n.hidden=false;
+      var s=document.getElementById('avisStars'); s.textContent=stars(d.rating); s.setAttribute('aria-label',String(d.rating).replace('.',',')+' étoiles sur 5'); s.hidden=false;}
+    if(d.mapsUri) document.getElementById('avisLink').href=d.mapsUri;
+    d.reviews.forEach(function(r){track.appendChild(card(r));});
+    vp.hidden=false; foot.hidden=false;
+    /* Peu d'avis : on répète la série pour que le panneau défile quand même */
+    var copies=0;
+    while(d.reviews.length>1 && !overflowing() && copies<3){
+      d.reviews.forEach(function(r){var c=card(r); c.setAttribute('aria-hidden','true'); c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1;}); track.appendChild(c);});
+      copies++;
+    }
+    var ctrl=foot.querySelector('.avis-ctrl'); ctrl.hidden=!overflowing();
+    window.addEventListener('resize',function(){ctrl.hidden=!overflowing();});
+    play();
+  }
+  function load(){
+    if(loaded) return; loaded=true;
+    var cached=null; try{cached=JSON.parse(sessionStorage.getItem('jfl-avis')||'null');}catch(e){}
+    if(cached){render(cached); return;}
+    fetch('/api/avis-google').then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(d && d.reviews){try{sessionStorage.setItem('jfl-avis',JSON.stringify(d));}catch(e){} render(d);}
+    }).catch(function(){});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){io.disconnect(); load();} },{rootMargin:'400px'});
+    io.observe(box);
+  } else load();
+})();
+</script>
 </body>
 </html>
