@@ -92,8 +92,8 @@ export async function onRequestGet({ env, request, waitUntil }) {
   const need = ['GBP_CLIENT_ID', 'GBP_CLIENT_SECRET', 'GBP_REFRESH_TOKEN', 'GBP_ACCOUNT_ID', 'GBP_LOCATION_ID'];
   if (need.some(k => !env[k])) return json({ error: 'not_configured' }, 503);
 
-  // Cache d'une heure côté Cloudflare : peu d'appels à Google,
-  // et un nouvel avis apparaît sur le site dans l'heure.
+  // Cache de 15 min côté Cloudflare : peu d'appels à Google (gratuit),
+  // et un nouvel avis apparaît sur le site en 15 min maximum.
   const cache = caches.default;
   const key = new Request(new URL('/api/avis-google', request.url).toString());
   const hit = await cache.match(key);
@@ -101,7 +101,7 @@ export async function onRequestGet({ env, request, waitUntil }) {
 
   try {
     const [body, status] = await build(env);
-    const res = json(body, status, status === 200 ? 3600 : 0);
+    const res = json(body, status, status === 200 ? 900 : 0);
     if (status === 200) waitUntil(cache.put(key, res.clone()));
     return res;
   } catch (e) {
