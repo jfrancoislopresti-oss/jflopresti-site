@@ -315,6 +315,13 @@ h2 em{font-style:normal;color:var(--accent);}
 .cas-bloc ul li::before{content:'—';color:var(--accent);flex-shrink:0;}
 .cas-res{margin-top:auto;padding:.9rem;background:var(--accent-l);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;}
 .cas-res .cas-lbl{color:var(--accent);}
+.cas-real{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:2.2rem;align-items:center;padding:1.6rem 2rem;}
+.cas-shot{display:block;border-radius:6px;overflow:hidden;border:1.5px solid var(--border);box-shadow:0 10px 30px rgba(27,58,92,.12);line-height:0;}
+.cas-shot img{width:100%;height:auto;display:block;transition:transform .4s;}
+.cas-shot:hover img{transform:scale(1.02);}
+.cas-real-txt .cas-title{margin-bottom:.7rem;}
+.cas-real-txt p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.6rem;}
+@media(max-width:900px){.cas-real{grid-template-columns:1fr;gap:1.4rem;}}
 .avis-wrap{grid-column:1/-1;background:rgba(255,255,255,0.85);border:1.5px solid var(--border);border-radius:4px;padding:2rem;}
 .avis-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;}
 .avis-score{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;}
@@ -335,7 +342,7 @@ h2 em{font-style:normal;color:var(--accent);}
 a.avis-name:hover{text-decoration:underline;}
 .avis-meta{font-size:.75rem;color:var(--muted);}
 .avis-meta .avis-stars{font-size:.85rem;margin-right:.35rem;}
-.avis-card blockquote{margin:0;font-size:.88rem;color:var(--text);line-height:1.7;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;}
+.avis-card blockquote{margin:0;font-size:.88rem;color:var(--text);line-height:1.7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
 .avis-more{font-size:.75rem;font-weight:600;color:var(--accent);text-decoration:none;margin-top:auto;}
 .avis-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;flex-wrap:wrap;}
 .avis-src{font-size:.75rem;color:var(--muted);}
@@ -786,19 +793,13 @@ a:hover .arr, button:hover .arr{transform:translateX(5px);}
   <div class="lbl">03 — Réalisation et exemples</div>
   <h2 id="cas-title">Des cas types, <em>pour vous projeter</em></h2>
   <div class="cas-grid">
-    <div class="cas-card rv" style="grid-column:1/-1;">
-      <div class="cas-badge">Réalisation</div>
-      <div class="cas-title">Univers Savate, club de boxe française à Oraison</div>
-      <div class="cas-bloc">
-        <div class="cas-lbl">Situation</div>
+    <div class="cas-card cas-real rv" style="grid-column:1/-1;">
+      <a class="cas-shot" href="https://univers-savate.fr/" target="_blank" rel="noopener"><img src="/agences/assets/univers-savate.webp" srcset="/agences/assets/univers-savate-640.webp 640w, /agences/assets/univers-savate.webp 960w" sizes="(min-width: 900px) 380px, 100vw" width="960" height="600" loading="lazy" decoding="async" alt="Site univers-savate.fr : page d'accueil"></a>
+      <div class="cas-real-txt">
+        <div class="cas-badge">Réalisation</div>
+        <div class="cas-title">Univers Savate, club de boxe française à Oraison</div>
         <p>Un club associatif d'Oraison qui avait besoin d'un site pour présenter ses activités et ses infos pratiques.</p>
-      </div>
-      <div class="cas-bloc solution">
-        <div class="cas-lbl">Ce que j'ai fait</div>
-        <ul><li>Cadrage avec le club, conception et design</li><li>Développement d'un site vitrine adapté au mobile</li><li>Mise en ligne, puis supports de communication pour le club</li></ul>
-      </div>
-      <div class="cas-res">
-        <div class="cas-lbl">Le site</div>
+        <p>Cadrage, design, site adapté au mobile, mise en ligne, puis supports de communication pour le club.</p>
         <p><a href="https://univers-savate.fr/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Voir univers-savate.fr <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
@@ -808,10 +809,6 @@ a:hover .arr, button:hover .arr{transform:translateX(5px);}
       <div class="cas-bloc">
         <div class="cas-lbl">Situation</div>
         <p>Un artisan du 04 qui fait du bon travail mais n'a aucune présence en ligne. Ses clients viennent uniquement par le bouche-à-oreille, et il n'a ni le temps ni l'envie de s'occuper du digital.</p>
-      </div>
-      <div class="cas-bloc solution">
-        <div class="cas-lbl">Ce que je mets en place</div>
-        <ul><li>Création d'un site simple et clair, optimisé pour Google</li><li>Fiche Google Business configurée</li><li>Abonnement Essentiel : site maintenu et réseaux sociaux animés chaque semaine</li></ul>
       </div>
       <div class="cas-res">
         <div class="cas-lbl">Résultat attendu</div>
@@ -825,10 +822,6 @@ a:hover .arr, button:hover .arr{transform:translateX(5px);}
         <div class="cas-lbl">Situation</div>
         <p>Un consultant avec un site existant, du trafic, mais presque aucune demande de contact entrante.</p>
       </div>
-      <div class="cas-bloc solution">
-        <div class="cas-lbl">Ce que je mets en place</div>
-        <ul><li>Simplification du message principal</li><li>Boutons de contact mieux placés</li><li>Formulaire simplifié</li></ul>
-      </div>
       <div class="cas-res">
         <div class="cas-lbl">Résultat attendu</div>
         <ul><li>Plus de demandes de contact</li><li>Message compris en quelques secondes</li><li>Site qui travaille pour lui</li></ul>
@@ -840,10 +833,6 @@ a:hover .arr, button:hover .arr{transform:translateX(5px);}
       <div class="cas-bloc">
         <div class="cas-lbl">Situation</div>
         <p>Une boutique avec une page Facebook créée il y a trois ans, deux publications, et un compte Instagram jamais utilisé. Aucune idée de quoi publier ni quand.</p>
-      </div>
-      <div class="cas-bloc solution">
-        <div class="cas-lbl">Ce que je mets en place</div>
-        <ul><li>Formation d'une journée en boutique, niveau Complet</li><li>Profils Facebook, Instagram et LinkedIn optimisés</li><li>Guide PDF et plan d'action sur 30 jours pour rester autonome</li></ul>
       </div>
       <div class="cas-res">
         <div class="cas-lbl">Résultat attendu</div>
